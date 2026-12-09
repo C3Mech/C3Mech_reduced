@@ -1,0 +1,134 @@
+! ================================================================================================== !
+!                                                                                                    !
+!                                  Table3_C3MechLiteV4.2.0_NG_45sp                                   !
+!                                                                                                    !
+! ================================================================================================== !
+!                                                                                                    !
+!                                                                                                    !
+! C3MechLiteV4.2.0 and C3MechCoreV4.2.0 have been generated based on C3MechV4.2.0 formulated         !
+! by the Computational Chemistry Consortium (C3), a collaborative research organization              !
+! including the University of Galway, Politecnico di Milano, RWTH Aachen University,                 !
+! Lawrence Livermore National Laboratory, Argonne National Laboratory and Convergent Science.        !
+!                                                                                                    !
+! C3MechLiteV4.2.0 and C3MechCoreV4.2.0 are available from the GitHub repository:                    !
+! https://github.com/C3Mech/C3Mech_reduced                                                           !
+!                                                                                                    !
+! < C3MechLiteV4.2.0 >                                                                               !
+! - 61 species and 533 reactions                                                                     !
+! - Intended to simulate natural gas combustion with NOx chemistry                                   !
+! - Targeting H2, CO, NH3, CH4, CH3OH, Natural gas (CH4 + C2H6/C3H8), and NOx                        !
+!                                                                                                    !
+! < C3MechCoreV4.2.0 >                                                                               !
+! - 118 species and 1020 reactions                                                                   !
+! - Covering a wider range of fuels up to C3                                                         !
+! - Targeting H2, CO, NH3, CH4, CH3OH, C2H6, DME, C2H5OH, C3H8, and NOx                              !
+!                                                                                                    !
+! Reaction counts listed above refer to the Cantera-compatible mechanism files (reference values).   !
+! CHEMKIN-Pro files show different reaction counts because LOWMX/TROEMX and                          !
+! LOWSP/TROESP keywords encode species-specific falloff behavior within grouped reactions.           !
+!                                                                                                    !
+! The parent detailed mechanism, C3MechV4.2.0, is available from the GitHub repository:              !
+! https://github.com/C3Mech/C3Mech                                                                   !
+!                                                                                                    !
+! For more information, please visit fuelmech.org.                                                   !
+!                                                                                                    !
+! How to cite C3MechLiteV4.2.0:                                                                      !
+! 1) Murakami, Y., Wang, Q. D., Liu, S., Zhu, Y., Wang, P., Pratali Maffei, L., Langer, R.,          !
+!    Faravelli, T., Pitsch, H., Klippenstein, S. J., Bergthorson, J., Bourque, G., Wagnon, S. W.,    !
+!    Senecal, P. K., & Curran, H. J. (2025). C3MechLite: An integrated component library of compact  !
+!    kinetic mechanisms for low-carbon, carbon neutral and zero-carbon fuels,                        !
+!    Combustion and Flame, 282, 114410. https://doi.org/10.1016/j.combustflame.2025.114410.          !
+! 2) Murakami, Y., Wang, Q. D., Liu, S., Zhu, Y., Wang, P., Pratali Maffei, L., Langer, R.,          !
+!    Faravelli, T., Pitsch, H., Klippenstein, S. J., Bergthorson, J., Bourque, G., Wagnon, S. W.,    !
+!    Senecal, P. K., & Curran, H. J. (2026). Corrigendum to "C3MechLite: An integrated component     !
+!    library of compact kinetic mechanisms for low-carbon, carbon neutral and zero-carbon fuels"     !
+!    [Combustion and Flame 282 (2025) 114410], Combustion and Flame, 114912.                         !
+!    https://doi.org/10.1016/j.combustflame.2026.114912.                                             !
+! 3) Girhe, S., Langer, R., Loffredo, F., Pitsch, H., Ammonia combustion kinetic model               !
+!    optimization using elementary rate coefficient and global combustion data.                      !
+!                                                                                                    !
+! ================== Working Groups For C3MechLiteV4.2.0/C3MechCoreV4.2.0 ========================== !
+!                                                                                                    !
+! Author                  | Institution                                                              !
+! -------------------------------------------------------------------------------------------------- !
+! Yuki Murakami           | Combustion Chemistry Centre, School of Chemistry, Ryan Institute, MaREI, !
+!                         | University of Galway, Ireland                                            !
+! Quan-De Wang            | Carbon Neutrality Institute and School of Chemical Engineering,          !
+!                         | China University of Mining and Technology, China                         !
+! Shuaishuai Liu          | Convergent Science, United States of America                             !
+!                         |                                                                          !
+! Yuxiang Zhu             | Combustion Chemistry Centre, School of Chemistry, Ryan Institute, MaREI, !
+!                         | University of Galway, Ireland                                            !
+! Pengzhi Wang            | Combustion Chemistry Centre, School of Chemistry, Ryan Institute, MaREI, !
+!                         | University of Galway, Ireland                                            !
+! Luna Pratali Maffei     | Dipartimento di Chimica, Materiali ed Ingegneria Chimica "G. Natta",     !
+!                         | Politecnico di Milano, Italy                                             !
+! Raymond Langer          | Institute for Combustion Technology,                                     !
+!                         | RWTH Aachen University, Germany                                          !
+! Tiziano Faravelli       | Dipartimento di Chimica, Materiali ed Ingegneria Chimica "G. Natta",     !
+!                         | Politecnico di Milano, Italy                                             !
+! Heinz Pitsch            | Institute for Combustion Technology,                                     !
+!                         | RWTH Aachen University, Germany                                          !
+! Stephen J. Klippenstein | Chemical Sciences and Engineering Division,                              !
+!                         | Argonne National Laboratory, United States of America                    !
+! Jeff Bergthorson        | Alternative Fuels Laboratory, Department of Mechanical Engineering,      !
+!                         | McGill University, Canada                                                !
+! Gilles Bourque          | Alternative Fuels Laboratory, Department of Mechanical Engineering,      !
+!                         | McGill University, Canada                                                !
+! Scott W. Wagnon         | Lawrence Livermore National Laboratory, United States of America         !
+!                         |                                                                          !
+! Peter Kelly Senecal     | Convergent Science, United States of America                             !
+!                         |                                                                          !
+! Henry J. Curran         | Combustion Chemistry Centre, School of Chemistry, Ryan Institute, MaREI, !
+!                         | University of Galway, Ireland                                            !
+!                                                                                                    !
+! ================================================================================================== !
+!                              !!! Please do not remove this header !!!                              !
+! ================================================================================================== !
+
+H2                            1    38.000     2.920     0.000     0.790   280.000
+H                             0   145.000     2.050     0.000     0.000     0.000
+O                             0    80.000     2.750     0.000     0.000     0.000
+OH                            1    80.000     2.750     0.000     0.000     0.000
+H2O                           2   572.400     2.600     1.840     0.000     4.000
+O2                            1   107.400     3.450     0.000     1.600     3.800
+H2O2                          2   107.400     3.450     0.000     0.000     3.800
+HO2                           2   107.400     3.450     0.000     0.000     1.000
+CO2                           1   244.000     3.760     0.000     2.650     2.100
+CO                            1    98.100     3.650     0.000     1.950     1.800
+CH4                           2   141.400     3.750     0.000     2.600    13.000
+CH3                           1   144.000     3.800     0.000     0.000     0.000
+CH3O2                         2   481.800     3.630     0.000     0.000     1.000
+CH3O2H                        2   481.800     3.630     0.000     0.000     1.000
+CH2                           1   144.000     3.800     0.000     0.000     0.000
+HCO                           2   498.000     3.590     0.000     0.000     0.000
+CH2O                          2   498.000     3.590     0.000     0.000     2.000
+C2H4                          2   280.800     3.970     0.000     0.000     1.500
+CH3O                          2   417.000     3.690     1.700     0.000     2.000
+CH2O2H                        2   238.400     3.500     0.000     0.000     1.500
+CH3OH                         2   481.800     3.630     0.000     0.000     1.000
+C2H5                          2   247.500     4.350     0.000     0.000     1.500
+C2H6                          2   247.500     4.350     0.000     0.000     1.500
+C2H3                          2   265.300     3.720     0.000     0.000     1.000
+CH2CHO                        2   436.000     3.970     0.000     0.000     2.000
+CH2CO                         2   436.000     3.970     0.000     0.000     2.000
+C2H2                          1   265.300     3.720     0.000     0.000     2.500
+CH2OH                         2   417.000     3.690     1.700     0.000     2.000
+C2H5O2                        2   470.600     4.410     0.000     0.000     1.500
+C2H5O2H                       2   470.600     4.410     0.000     0.000     1.500
+C2H5O                         2   470.600     4.410     0.000     0.000     1.500
+CH3CHO                        2   436.000     3.970     0.000     0.000     2.000
+HCCO                          2   150.000     2.500     0.000     0.000     1.000
+C3H8                          2   303.400     4.810     0.000     0.000     1.000
+NC3H7                         2   303.400     4.810     0.000     0.000     1.000
+NC3H7O2                       2   481.500     5.000     1.700     0.000     1.000
+IC3H7                         2   303.400     4.810     0.000     0.000     1.000
+C3H6                          2   307.800     4.140     0.000     0.000     1.000
+C3H6OOH1-3                    2   435.200     4.660     2.700     0.000     1.000
+C3H6OOH1-3O2                  2   435.200     4.660     2.700     0.000     1.000
+OCHCH2CH2O                    2   459.900     5.000     0.000     0.000     1.000
+C3KET13                       2   464.200     5.010     2.600     0.000     1.000
+HE                            0    10.200     2.570     0.000     0.000     0.000
+N2                            1    97.530     3.620     0.000     1.760     4.000
+AR                            0   136.500     3.330     0.000     0.000     0.000
+

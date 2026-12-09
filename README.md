@@ -1,23 +1,29 @@
-# Latest release (V4.0.1)
-**C3MechLiteV4.0.1 and C3MechCoreV4.0.1** are available.
+# Latest release candidate (V4.2.0-rc.2)
 
-**C3MechLiteV4.0.1 and C3MechCoreV4.0.1** are two reduced reaction mechanisms targeting C0–C3 chemical species, including NH3. This repository is linked to the publication ["C3MechLite: An integrated component library of compact kinetic mechanisms for low-carbon, carbon neutral and zero-carbon fuels"](https://doi.org/10.1016/j.combustflame.2025.114410) and its ["Corrigendum"](https://doi.org/10.1016/j.combustflame.2026.114912).
+[**C3MechLiteV4.2.0-rc.2 and C3MechCoreV4.2.0-rc.2**](https://github.com/C3Mech/C3Mech_reduced/releases/tag/V4.2.0-rc.2) are derived from [**C3MechV4.2.0-rc.3**](https://github.com/C3Mech/C3Mech/releases/tag/V4.2.0-rc.3).
+
+**C3MechLiteV4.2.0 and C3MechCoreV4.2.0** are two reduced reaction mechanisms targeting C0–C3 chemical species, including NH3.
+
+This repository is linked to the following publications:
+1) Murakami, Y., Wang, Q. D., Liu, S., Zhu, Y., Wang, P., Pratali Maffei, L., Langer, R., Faravelli, T., Pitsch, H., Klippenstein, S. J., Bergthorson, J., Bourque, G., Wagnon, S. W., Senecal, P. K., & Curran, H. J. (2025). C3MechLite: An integrated component library of compact kinetic mechanisms for low-carbon, carbon neutral and zero-carbon fuels, [Combustion and Flame, 282, 114410.](https://doi.org/10.1016/j.combustflame.2025.114410)
+2) Murakami, Y., Wang, Q. D., Liu, S., Zhu, Y., Wang, P., Pratali Maffei, L., Langer, R., Faravelli, T., Pitsch, H., Klippenstein, S. J., Bergthorson, J., Bourque, G., Wagnon, S. W., Senecal, P. K., & Curran, H. J. (2026). Corrigendum to "C3MechLite: An integrated component library of compact kinetic mechanisms for low-carbon, carbon neutral and zero-carbon fuels" [Combustion and Flame 282 (2025) 114410], [Combustion and Flame, 114912.](https://doi.org/10.1016/j.combustflame.2026.114912)
+3) Girhe, S., Langer, R., Loffredo, F., Pitsch, H., Ammonia combustion kinetic model optimization using elementary rate coefficient and global combustion data, Combustion and Flame, in review, [preprint doi:10.26434/chemrxiv.15011965/v1](https://doi.org/10.26434/chemrxiv.15011965/v1).
 
 ## Number of species and reactions contained in each mechanism
 
 | Mechanism                  | Species    | Reactions    | Fuel                                  |
 |----------------------------|:-----------:|:-------------:|-------------------------------------|
-| C3MechCoreV4.0.1           |        118 |         1006 | C3MechLite + C2H6-C2H5OH-CH3OCH3-C3H8 |
-| C3MechLiteV4.0.1           |         61 |          519 | H2-CO-NH3-CH4-NG-NOx                  |
+| C3MechCoreV4.2.0           |        118 |         1020 | C3MechLite + C2H6-C2H5OH-CH3OCH3-C3H8 |
+| C3MechLiteV4.2.0           |         61 |          533 | H2-CO-NH3-CH4-NG-NOx                  |
 | H2_11sp                    |         11 |           30 | H2                                    |
 | H2-CO_14sp                 |         14 |           42 | H2-CO                                 |
-| H2-NOx_19sp                |         19 |           92 | H2-NOx                                |
-| H2-CO-NOx_22sp             |         22 |          108 | H2-CO-NOx                             |
-| H2-NH3_25sp                |         25 |          166 | H2-NH3                                |
-| H2-CO-NH3_29sp             |         29 |          196 | H2-CO-NH3                             |
+| H2-NOx_19sp                |         19 |           97 | H2-NOx                                |
+| H2-CO-NOx_22sp             |         22 |          113 | H2-CO-NOx                             |
+| H2-NH3_25sp                |         25 |          180 | H2-NH3                                |
+| H2-CO-NH3_29sp             |         29 |          210 | H2-CO-NH3                             |
 | H2-CH4_36sp                |         36 |          259 | CH4, H2-CH4                           |
 | H2-NG_45sp                 |         45 |          335 | NG, H2-NG                             |
-| H2-CO-NH3-CH4-NOx_53sp     |         53 |          445 | H2-CO-NH3-CH4-NOx                     |
+| H2-CO-NH3-CH4-NOx_53sp     |         53 |          459 | H2-CO-NH3-CH4-NOx                     |
 
 Note that all numbers of species and reactions are based on Cantera-format mechanisms (reference values).
 CHEMKIN-Pro mechanisms show different reaction counts because LOWMX/TROEMX and LOWSP/TROESP
