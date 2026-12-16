@@ -6,6 +6,8 @@ are derived from [**C3MechV4.2.0-rc.3**][detailed-release].
 [reduced-release]: https://github.com/C3Mech/C3Mech_reduced/releases/tag/V4.2.0-rc.3
 [detailed-release]: https://github.com/C3Mech/C3Mech/releases/tag/V4.2.0-rc.3
 
+<img src="assets/c3-logo.png" alt="Computational Chemistry Consortium (C3)" width="220">
+
 **C3MechLiteV4.2.0 and C3MechCoreV4.2.0** are two reduced reaction mechanisms targeting C0–C3 chemical species, including NH3.
 
 See the [Lite inputs](C3MechLite/README.md) and [Core inputs](C3MechCore/README.md) for solver requirements.
