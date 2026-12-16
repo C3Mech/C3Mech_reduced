@@ -1,4 +1,4 @@
-# Latest release candidate (V4.2.0-rc.3)
+# C3MechLite and C3MechCore
 
 [**C3MechLiteV4.2.0-rc.3 and C3MechCoreV4.2.0-rc.3**][reduced-release]
 are derived from [**C3MechV4.2.0-rc.3**][detailed-release].
